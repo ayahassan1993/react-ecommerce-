@@ -1,0 +1,4 @@
+// Shared / repeating styles only (buttons, forms...).
+// Layout & one-off UI → Tailwind classes in components.
+
+@use 'shared/buttons';

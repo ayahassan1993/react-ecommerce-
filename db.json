@@ -1,0 +1,170 @@
+{
+  "topSlider":[{
+    "id": "1",
+    "image": "https://plus.unsplash.com/premium_photo-1683817138481-dcdf64a40859?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "title": {
+      "en": "New Season Arrivals",
+      "ar": "موديلات جديدة للموسم الجديد"
+    },
+    "description": {
+      "en": "Discover our latest collection of products for the new season.",
+      "ar": "اكتشف أحدث موديلات للموسم الجديد."
+    }
+  },
+  {
+    "id": "2",
+    "image": "https://plus.unsplash.com/premium_photo-1682096559740-9a5e45ef54bd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "title": {
+      "en": "New Winter Collection",
+      "ar": "موديلات جديدة للموسم الشتوي"
+    },
+    "description": {
+      "en": "Discover our latest collection of products for the new winter season.",
+      "ar": "اكتشف أحدث موديلات للموسم الشتوي."
+    }
+  },
+  {
+    "id": "3",
+    "image": "https://images.unsplash.com/photo-1572584642822-6f8de0243c93?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+  }],
+  "products": [
+    {
+      "id": "1",
+      "name": {
+        "en": "Basic Blazer",
+        "ar": "بليزر أساسي"
+      },
+      "price": 200,
+      "description": "A classic blazer for everyday elegance.",
+      "image": "https://images.unsplash.com/photo-1776273920158-510b171e936f?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "blazers",
+        "name": "Blazers",
+        "description": "Tailored blazers and structured layers."
+      },
+      "stock": 12,
+      "rating": 4.7,
+      "bestSeller": true
+    },
+    {
+      "id": "2",
+      "name": {
+        "en": "Waistcoat with Pockets",
+        "ar": "فيست بجيب"
+      },
+      "price": 270,
+      "description": "Structured waistcoat with practical pockets.",
+      "image": "https://images.unsplash.com/photo-1619473918387-2710c35e3bf2?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "blazers",
+        "name": "Blazers",
+        "description": "Tailored blazers and structured layers."
+      },
+      "stock": 8,
+      "rating": 4.8,
+      "bestSeller": true
+    },
+    {
+      "id": "3",
+      "name": {
+        "en": "Short Sleeve T-Shirt",
+        "ar": "تيشيرت كم قصير"
+      },
+      "price": 125,
+      "description": "Soft cotton tee for everyday wear.",
+      "image": "https://plus.unsplash.com/premium_photo-1690349404224-53f94f20df8f?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "t-shirts",
+        "name": "T-Shirts",
+        "description": "Everyday tees in soft fabrics."
+      },
+      "stock": 30,
+      "rating": 4.5,
+      "bestSeller": true
+    },
+    {
+      "id": "4",
+      "name": {
+        "en": "Long Belted Sweater",
+        "ar": "سويتر طويل بحزام"
+      },
+      "price": 240,
+      "description": "Cozy belted sweater in soft knit.",
+      "image": "https://images.unsplash.com/photo-1762796159013-77ffc57180ba?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "sweaters",
+        "name": "Sweaters",
+        "description": "Knitwear for cool days and layered looks."
+      },
+      "stock": 15,
+      "rating": 5,
+      "bestSeller": true
+    },
+    {
+      "id": "5",
+      "name": {
+        "en": "Crop Top",
+        "ar": "كروب توب"
+      },
+      "price": 90,
+      "description": "Minimal crop top for modern looks.",
+      "image": "https://images.unsplash.com/photo-1548389995-fbd3151a501f?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "crop-top",
+        "name": "Crop-top",
+        "description": "Cropped tops for casual and street style."
+      },
+      "stock": 20,
+      "rating": 4.3,
+      "bestSeller": false
+    },
+    {
+      "id": "6",
+      "name": {
+        "en": "Denim Jacket",
+        "ar": "جاكيت دنيم"
+      },
+      "price": 180,
+      "description": "Timeless denim jacket with a soft wash.",
+      "image": "https://images.unsplash.com/photo-1577660002965-04865592fc60?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "category": {
+        "id": "denim",
+        "name": "Denim",
+        "description": "Denim essentials from jackets to classics."
+      },
+      "stock": 10,
+      "rating": 4.6,
+      "bestSeller": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "denim",
+      "name": "Denim",
+      "description": "Denim essentials from jackets to classics."
+    },
+    {
+      "id": "blazers",
+      "name": "Blazers",
+      "description": "Tailored blazers and structured layers."
+    },
+    {
+      "id": "crop-top",
+      "name": "Crop-top",
+      "description": "Cropped tops for casual and street style."
+    },
+    {
+      "id": "sweaters",
+      "name": "Sweaters",
+      "description": "Knitwear for cool days and layered looks."
+    },
+    {
+      "id": "t-shirts",
+      "name": "T-Shirts",
+      "description": "Everyday tees in soft fabrics."
+    }
+  ],
+  "cart": [],
+  "wishlist": [],
+  "users": []
+}

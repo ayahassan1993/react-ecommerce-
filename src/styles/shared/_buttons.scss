@@ -1,0 +1,22 @@
+// Shared button styles — reuse across the app (TopBar, Header, forms...)
+
+.btn-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:hover {
+    color: var(--color-muted-foreground);
+  }
+}
+
+.btn-lang {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-foreground);
+
+  &:hover,
+  &.is-active {
+    color: var(--color-brand-foreground);
+  }
+}
