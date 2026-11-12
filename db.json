@@ -1,32 +1,34 @@
 {
-  "topSlider":[{
-    "id": "1",
-    "image": "https://plus.unsplash.com/premium_photo-1683817138481-dcdf64a40859?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    "title": {
-      "en": "New Season Arrivals",
-      "ar": "موديلات جديدة للموسم الجديد"
+  "topSlider": [
+    {
+      "id": "1",
+      "image": "https://plus.unsplash.com/premium_photo-1683817138481-dcdf64a40859?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "title": {
+        "en": "New Season Arrivals",
+        "ar": "موديلات جديدة للموسم الجديد"
+      },
+      "description": {
+        "en": "Discover our latest collection of products for the new season.",
+        "ar": "اكتشف أحدث موديلات للموسم الجديد."
+      }
     },
-    "description": {
-      "en": "Discover our latest collection of products for the new season.",
-      "ar": "اكتشف أحدث موديلات للموسم الجديد."
-    }
-  },
-  {
-    "id": "2",
-    "image": "https://plus.unsplash.com/premium_photo-1682096559740-9a5e45ef54bd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
-    "title": {
-      "en": "New Winter Collection",
-      "ar": "موديلات جديدة للموسم الشتوي"
+    {
+      "id": "2",
+      "image": "https://plus.unsplash.com/premium_photo-1682096559740-9a5e45ef54bd?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "title": {
+        "en": "New Winter Collection",
+        "ar": "موديلات جديدة للموسم الشتوي"
+      },
+      "description": {
+        "en": "Discover our latest collection of products for the new winter season.",
+        "ar": "اكتشف أحدث موديلات للموسم الشتوي."
+      }
     },
-    "description": {
-      "en": "Discover our latest collection of products for the new winter season.",
-      "ar": "اكتشف أحدث موديلات للموسم الشتوي."
+    {
+      "id": "3",
+      "image": "https://images.unsplash.com/photo-1572584642822-6f8de0243c93?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
     }
-  },
-  {
-    "id": "3",
-    "image": "https://images.unsplash.com/photo-1572584642822-6f8de0243c93?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-  }],
+  ],
   "products": [
     {
       "id": "1",
@@ -140,31 +142,111 @@
   "categories": [
     {
       "id": "denim",
-      "name": "Denim",
+      "name": {
+        "en": "Denim",
+        "ar": "دنيم"
+      },
+      "image": "https://images.unsplash.com/photo-1617178388553-a9d022974a5c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Denim essentials from jackets to classics."
     },
     {
       "id": "blazers",
-      "name": "Blazers",
+      "name": {
+        "en": "Blazers",
+        "ar": "بليزرات"
+      },
+      "image": "https://images.unsplash.com/photo-1588189408846-30ad110a0f4c?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Tailored blazers and structured layers."
     },
     {
       "id": "crop-top",
-      "name": "Crop-top",
+      "name": {
+        "en": "Crop-top",
+        "ar": "كروب توب"
+      },
+      "image": "https://images.unsplash.com/photo-1784549759298-83d5d1a1e2b6?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Cropped tops for casual and street style."
     },
     {
       "id": "sweaters",
-      "name": "Sweaters",
+      "name": {
+        "en": "Sweaters",
+        "ar": "سويترات"
+      },
+      "image": "https://images.unsplash.com/photo-1778661327316-a056b0e4df62?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Knitwear for cool days and layered looks."
     },
     {
       "id": "t-shirts",
-      "name": "T-Shirts",
+      "name": {
+        "en": "T-Shirts",
+        "ar": "تيشيرتات"
+      },
+      "image": "https://images.unsplash.com/photo-1627461709499-9828caf298c9?q=80&w=1760&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
       "description": "Everyday tees in soft fabrics."
+    },
+    {
+      "id": "jackets",
+      "name": {
+        "en": "Jackets",
+        "ar": "جاكيتات"
+      },
+      "image": "https://plus.unsplash.com/premium_photo-1760179325640-85deab1fd671?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+      "description": "Jackets for all seasons and occasions."
+    }
+  ],
+  "reviews": [
+    {
+      "id": "1",
+      "author": "Cameron Smith",
+      "verified": true,
+      "rating": 5,
+      "comment": {
+        "en": "A perfect product, it keeps you very warm without over heating. True to size, I couldn't be happier with the purchase... Thank you! 🤩",
+        "ar": "منتج مثالي، يبقيكِ دافئة دون سخونة زائدة. المقاس مطابق تمامًا، ولم أسعد بشراء مثل هذا من قبل... شكرًا! 🤩"
+      },
+      "image": "https://images.unsplash.com/photo-1619473918387-2710c35e3bf2?q=80&w=900&auto=format&fit=crop",
+      "product": {
+        "id": "2",
+        "name": {
+          "en": "Waistcoat with pockets",
+          "ar": "فيست بجيب"
+        },
+        "image": "https://images.unsplash.com/photo-1619473918387-2710c35e3bf2?q=80&w=200&auto=format&fit=crop",
+        "price": 270,
+        "compareAtPrice": 300
+      }
+    },
+    {
+      "id": "2",
+      "author": "Algistino Lionel",
+      "verified": true,
+      "rating": 5,
+      "comment": {
+        "en": "A fantastic purchase! The product provides just the right amount of warmth without causing overheating. Highly recommend! 😊",
+        "ar": "شراء رائع! المنتج يوفر الدفء المناسب دون سخونة زائدة. أنصح به بشدة! 😊"
+      },
+      "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=900&auto=format&fit=crop",
+      "product": {
+        "id": "7",
+        "name": {
+          "en": "Zip neck jumper",
+          "ar": "سويتر بسحاب عند الرقبة"
+        },
+        "image": "https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=200&auto=format&fit=crop",
+        "price": 200
+      }
     }
   ],
   "cart": [],
   "wishlist": [],
-  "users": []
+  "users": [
+    {
+      "name": "test",
+      "email": "test@gmail.com",
+      "password": "123456@Aa",
+      "id": "qLxaZksHv1g"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

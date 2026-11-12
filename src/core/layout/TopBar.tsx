@@ -1,6 +1,5 @@
-import { cn } from '@/lib/utils'
 import { useLanguage } from '../../context/LanguageContext'
-
+import { Link } from 'react-router-dom'
 export function TopBar() {
   const { language, setLanguage, t } = useLanguage()
 
@@ -11,9 +10,9 @@ export function TopBar() {
 
         <p className="flex-1 text-center md:flex-none">
           <span>{t.topbar.promo}</span>{' '}
-          <button type="button" className="btn-link">
+          <Link to="/signup" type="button" className="btn-link cursor-pointer" >
             {t.topbar.signUp}
-          </button>
+          </Link>
         </p>
 
         <div
@@ -23,7 +22,7 @@ export function TopBar() {
         >
           <button
             type="button"
-            className={cn('btn-lang', language === 'en' && 'is-active')}
+            className={`btn-lang ${language === 'en' ? 'is-active' : ''}`}
             onClick={() => setLanguage('en')}
           >
             {t.topbar.langEn}
@@ -33,7 +32,7 @@ export function TopBar() {
           </span>
           <button
             type="button"
-            className={cn('btn-lang', language === 'ar' && 'is-active')}
+            className={`btn-lang ${language === 'ar' ? 'is-active' : ''}`}
             onClick={() => setLanguage('ar')}
           >
             {t.topbar.langAr}

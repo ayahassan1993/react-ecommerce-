@@ -4,7 +4,7 @@ import { Link } from "react-router-dom"
 export function Footer() {
   const t = useLanguage().t
   return <footer className="bg-background">
-    <div className="mx-auto flex  w-full max-w-7xl  py-9">
+    <div className="mx-auto flex  w-full max-w-7xl  py-20">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
         <div className="space-y-4 col-span-2">
           <h2 className="text-xl font-bold">{t.brand.store}</h2>

@@ -6,9 +6,10 @@ export async function getProducts(): Promise<Product[]> {
   return response.data
 }
 
-export async function getBestSellers(): Promise<Product[]> {
+export async function getBestSellers(signal?: AbortSignal): Promise<Product[]> {
   const response = await api.get<Product[]>('/products', {
     params: { bestSeller: true },
+    signal,
   })
   return response.data
 }

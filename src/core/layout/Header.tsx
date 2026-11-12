@@ -1,15 +1,69 @@
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Heart, Menu, Search, ShoppingBag, X } from 'lucide-react'
-import { cn } from '@/lib/utils'
-import { navLinks } from '../../data/navLinks'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Avatar, Dropdown } from 'antd'
+import type { MenuProps } from 'antd'
+import {
+  LogoutOutlined,
+  UserOutlined,
+} from '@ant-design/icons'
+import {
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  X,
+} from 'lucide-react'
+import { getToken, getUser, logOut } from '@/services/auth'
+import type { AuthUser } from '@/models/user.model'
+import userAvatar from '@/assets/images/user.png'
+import { navLinks } from '../../constants/navLinks'
 import { useLanguage } from '../../context/LanguageContext'
 
 export function Header() {
   const { t } = useLanguage()
+  const navigate = useNavigate()
+  const location = useLocation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [user, setUser] = useState<AuthUser | null>(() => getUser())
+
+  const isLoggedIn = Boolean(getToken() && user)
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false)
+
+  useEffect(() => {
+    setUser(getUser())
+  }, [location.pathname])
+
+  function handleLogout() {
+    logOut()
+    setUser(null)
+    closeMobileMenu()
+    navigate('/login')
+  }
+
+  const userMenuItems: MenuProps['items'] = [
+    ...(user?.name
+      ? [
+          {
+            key: 'user-name',
+            label: user.name,
+            disabled: true,
+          },
+        ]
+      : []),
+    {
+      key: 'profile',
+      icon: <UserOutlined />,
+      label: <Link to="/profile">{t.header.profile}</Link>,
+      onClick: closeMobileMenu,
+    },
+    {
+      key: 'logout',
+      icon: <LogoutOutlined />,
+      label: t.header.logout,
+      onClick: handleLogout,
+    },
+  ]
 
   return (
     <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
@@ -17,9 +71,7 @@ export function Header() {
         <button
           type="button"
           className="inline-flex md:hidden"
-          aria-label={
-            isMobileMenuOpen ? t.header.closeMenu : t.header.openMenu
-          }
+          aria-label={isMobileMenuOpen ? t.header.closeMenu : t.header.openMenu}
           aria-expanded={isMobileMenuOpen}
           onClick={() => setIsMobileMenuOpen((open) => !open)}
         >
@@ -42,10 +94,9 @@ export function Header() {
                   to={item.path}
                   end={item.path === '/'}
                   className={({ isActive }) =>
-                    cn(
-                      'text-sm font-medium transition-colors hover:text-brand',
-                      isActive ? 'text-brand' : 'text-neutral-600',
-                    )
+                    `text-sm font-medium transition-colors hover:text-brand ${
+                      isActive ? 'text-brand' : 'text-neutral-600'
+                    }`
                   }
                 >
                   {t.header[item.key]}
@@ -87,6 +138,29 @@ export function Header() {
               0
             </span>
           </Link>
+
+          {isLoggedIn ? (
+            <Dropdown
+              menu={{ items: userMenuItems }}
+              placement="bottomRight"
+              trigger={['click']}
+            >
+              <Avatar
+                src={userAvatar}
+                alt={user?.name || t.header.profile}
+                className="cursor-pointer border border-neutral-200"
+                size={32}
+              />
+            </Dropdown>
+          ) : (
+            <Link
+              to="/login"
+              className="text-sm font-medium text-neutral-700 hover:text-brand"
+              onClick={closeMobileMenu}
+            >
+              {t.header.login}
+            </Link>
+          )}
         </div>
       </div>
 
@@ -103,10 +177,9 @@ export function Header() {
                   end={item.path === '/'}
                   onClick={closeMobileMenu}
                   className={({ isActive }) =>
-                    cn(
-                      'block py-3 text-sm font-medium',
-                      isActive ? 'text-brand' : 'text-neutral-600',
-                    )
+                    `block py-3 text-sm font-medium ${
+                      isActive ? 'text-brand' : 'text-neutral-600'
+                    }`
                   }
                 >
                   {t.header[item.key]}

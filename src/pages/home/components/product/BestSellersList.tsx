@@ -1,34 +1,38 @@
 import { useEffect, useState } from 'react'
+import { Carousel } from 'antd'
 import type { Product } from '@/models/product.model'
 import { getBestSellers } from '@/services/products'
 import { useLanguage } from '@/context/LanguageContext'
 import { ProductCard } from './ProductCard'
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../ui/carousel'
+
+function chunkProducts(products: Product[], size: number) {
+  const chunks: Product[][] = []
+  for (let i = 0; i < products.length; i += size) {
+    chunks.push(products.slice(i, i + size))
+  }
+  return chunks
+}
 
 export function BestSellersList() {
   const { t } = useLanguage()
-  const { language } = useLanguage()
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    let isMounted = true
+    const controller = new AbortController()
 
     async function loadBestSellers() {
       try {
         setLoading(true)
         setError(null)
-        const data = await getBestSellers()
-        if (isMounted) {
-          setProducts(data)
-        }
+        const data = await getBestSellers(controller.signal)
+        setProducts(data)
       } catch {
-        if (isMounted) {
-          setError(t.home.bestSellersError)
-        }
+        if (controller.signal.aborted) return
+        setError(t.home.bestSellersError)
       } finally {
-        if (isMounted) {
+        if (!controller.signal.aborted) {
           setLoading(false)
         }
       }
@@ -36,10 +40,10 @@ export function BestSellersList() {
 
     void loadBestSellers()
 
-    return () => {
-      isMounted = false
-    }
+    return () => controller.abort()
   }, [t.home.bestSellersError])
+
+  const slides = chunkProducts(products, 4)
 
   return (
     <section className="mx-auto w-full max-w-7xl px-4 py-12">
@@ -56,35 +60,24 @@ export function BestSellersList() {
         <p className="text-center text-sm text-neutral-500">{t.home.loading}</p>
       )}
 
-      {error && (
-        <p className="text-center text-sm text-accent">{error}</p>
-      )}
+      {error && <p className="text-center text-sm text-accent">{error}</p>}
 
       {!loading && !error && products.length === 0 && (
         <p className="text-center text-sm text-neutral-500">{t.home.empty}</p>
       )}
 
       {!loading && !error && products.length > 0 && (
-         <Carousel
-         className="w-full "
-         dir={language === 'ar' ? 'rtl' : 'ltr'}
-         opts={{
-             direction: language === 'ar' ? 'rtl' : 'ltr',
-         }}
-     >
-         <CarouselContent>
-             {products.map((product) => (
-                 <CarouselItem key={product.id}  className="basis-1/2 pl-1 lg:basis-1/4">
-                     <ProductCard product={product} />
-                 </CarouselItem>
-             ))}
-         </CarouselContent>
-         <CarouselPrevious className="left-5  w-16 h-16 bg-white/80 text-lg" />
-         <CarouselNext className="right-5  w-16 h-16 bg-white/80 text-lg" />
-     </Carousel>
-        // <div className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
-          
-        // </div>
+        <Carousel arrows dots={false} className="best-sellers-carousel">
+          {slides.map((group, index) => (
+            <div key={index} className="px-2">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {group.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </Carousel>
       )}
     </section>
   )

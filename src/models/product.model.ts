@@ -5,8 +5,9 @@ export type LocalizedText = Record<LanguageCode, string>
 
 export interface Category {
   id: string
-  name: string
+  name: LocalizedText
   description: string
+  image: string
 }
 
 export interface Product {
