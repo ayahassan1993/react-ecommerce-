@@ -5,7 +5,7 @@ import type { Review } from "@/features/reviews/types/review.types";
 import { getRole, getUser } from "@/features/auth/services/auth";
 import { getProductReviews, getReviews } from "@/features/reviews/services/reviews";
 import { ReviewForm } from "@/features/reviews/components/ReviewForm";
-import { ReviewItem } from "@/features/reviews/components/ReviewItem";
+import { ProductReviewItem } from "@/features/reviews/components/ProductReviewItem";
 import { updateProductReviews } from "@/features/products/services/products";
 
 type ReviewsProps = {
@@ -91,7 +91,7 @@ export function Reviews({
           <p className="text-sm text-neutral-500">{t.reviews.empty}</p>
         ) : (
           reviews.map((review) => (
-            <ReviewItem
+            <ProductReviewItem
               key={review.id}
               review={review}
               currentUserId={user?.id ?? null}

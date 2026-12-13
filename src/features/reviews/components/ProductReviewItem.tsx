@@ -6,7 +6,7 @@ import type { Review, ReviewSubmit } from '@/features/reviews/types/review.types
 import { deleteReview, updateReview } from '@/features/reviews/services/reviews'
 import { ReviewForm } from '@/features/reviews/components/ReviewForm'
 
-type ReviewItemProps = {
+type ProductReviewItemProps = {
   review: Review
   currentUserId: string | null
   isAdmin: boolean
@@ -14,13 +14,13 @@ type ReviewItemProps = {
   onSuccess?: () => void
 }
 
-export function ReviewItem({
+export function ProductReviewItem({
   review,
   currentUserId,
   isAdmin,
   productId,
   onSuccess,
-}: ReviewItemProps) {
+}: ProductReviewItemProps) {
   const { t } = useLanguage()
   const [editing, setEditing] = useState(false)
   const [editingReply, setEditingReply] = useState(false)

@@ -3,7 +3,7 @@ import { Carousel } from 'antd'
 import { useLanguage } from '@/context/LanguageContext'
 import type { TopSlider } from '@/features/home/types/top-slider.types'
 import { getHeroSlides } from '@/features/home/services/top-slider'
-import { HeroSlide } from '@/features/home/components/hero-section/hero-slide'
+import { HeroSlide } from '@/features/home/components/HeroSection/HeroSlide'
 
 export function HeroSection() {
   const { t } = useLanguage()

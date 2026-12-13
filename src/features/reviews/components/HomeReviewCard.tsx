@@ -2,11 +2,11 @@ import { Star } from 'lucide-react'
 import type { Review } from '@/features/reviews/types/review.types'
 import { useLanguage } from '@/context/LanguageContext'
 
-type ReviewCardProps = {
+type HomeReviewCardProps = {
   review: Review
 }
 
-export function ReviewCard({ review }: ReviewCardProps) {
+export function HomeReviewCard({ review }: HomeReviewCardProps) {
   const { t } = useLanguage()
   const author = review.user?.name || review.user?.email || '—'
 

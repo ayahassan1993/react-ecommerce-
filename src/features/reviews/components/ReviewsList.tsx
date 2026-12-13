@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getReviews } from '@/features/reviews/services/reviews'
 import { useLanguage } from '@/context/LanguageContext'
-import { ReviewCard } from '@/features/reviews/components/ReviewCard'
+import { HomeReviewCard } from '@/features/reviews/components/HomeReviewCard'
 import type { Review } from '@/features/reviews/types/review.types'
 
 export function ReviewsList() {
@@ -53,7 +53,7 @@ export function ReviewsList() {
         {!error && reviews.length > 0 && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {reviews.map((review) => (
-              <ReviewCard key={review.id} review={review} />
+              <HomeReviewCard key={review.id} review={review} />
             ))}
           </div>
         )}
