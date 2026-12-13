@@ -34,6 +34,7 @@ export type SupabaseAuthResponse = {
     email?: string
     user_metadata?: {
       name?: string
+      role?: string
     }
   }
 }

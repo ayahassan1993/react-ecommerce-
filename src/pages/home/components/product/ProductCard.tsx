@@ -23,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="mt-3 space-y-1">
         <p className="text-xs uppercase tracking-wide text-neutral-500">
-          {product.category.name}
+          {getLocalizedText(product.category.name, language)}
         </p>
         <Link
           to={`/products/${product.id}`}
@@ -31,7 +31,14 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           {name}
         </Link>
-        <p className="text-sm font-semibold">${product.price.toFixed(2)}</p>
+        <p className="text-sm font-semibold inline-flex items-center gap-2">
+          <span>${product.price.toFixed(2)}</span>
+          {product.oldPrice != null && (
+            <span className="text-red-800 line-through font-normal text-xs">
+              ${product.oldPrice.toFixed(2)}
+            </span>
+          )}
+        </p>
       </div>
     </article>
   )

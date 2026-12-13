@@ -1,36 +1,57 @@
-import { Link, useNavigate } from 'react-router-dom'
-import { Button, Input } from 'antd'
-import { Controller, useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useLanguage } from '@/context/LanguageContext'
-import { loginUser, logOut, saveSession } from '@/services/auth'
-import { createLoginSchema, type LoginValues } from './authSchema'
+import { Link, useNavigate } from "react-router-dom";
+import { Button, Input, message } from "antd";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useLanguage } from "@/context/LanguageContext";
+import { getRole, getUser, loginUser, saveSession } from "@/services/auth";
+import { createLoginSchema, type LoginValues } from "./authSchema";
+import { useEffect } from "react";
 
 export function Login() {
-  const { t } = useLanguage()
-  const navigate = useNavigate()
+  const { t } = useLanguage();
+  const navigate = useNavigate();
   const {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(createLoginSchema(t.auth)),
-  })
+  });
+
+  const redirectByRole = () => {
+    const userRole = getRole();
+
+    const routes: Record<string, string> = {
+      ADMIN: "/admin",
+      USER: "/",
+    };
+
+    navigate( userRole ? routes[userRole] : "/", {
+      replace: true,
+    });
+  };
+
+  useEffect(() => {
+    const isLoggedIn = getUser();
+    if (isLoggedIn) {
+      navigate("/", { replace: true });
+    }
+  }, [navigate]);
 
   const onSubmit = async (data: LoginValues) => {
     try {
-      const response = await loginUser(data)
-      saveSession(response)
-      navigate('/')
+      const response = await loginUser(data);
+      saveSession(response);
+      redirectByRole();
     } catch {
-      logOut()
+      message.error(t.auth.loginError);
     }
-  }
+  };
 
   return (
     <section className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col justify-center px-4 py-16">
       <div className="text-center">
-        <Link to="/" className="text-2xl font-bold lowercase tracking-tight">
+        <Link to="/" className="text-2xl font-bold  tracking-tight">
           {t.brand.name}
         </Link>
         <h1 className="mt-6 text-2xl font-semibold tracking-tight">
@@ -54,7 +75,7 @@ export function Login() {
                 size="large"
                 type="email"
                 placeholder={t.auth.emailPlaceholder}
-                status={errors.email ? 'error' : undefined}
+                status={errors.email ? "error" : undefined}
               />
             )}
           />
@@ -68,7 +89,9 @@ export function Login() {
             <label htmlFor="login-password" className="text-sm font-medium">
               {t.auth.password}
             </label>
-            <span className="text-xs text-neutral-500">{t.auth.forgotPassword}</span>
+            <span className="text-xs text-neutral-500">
+              {t.auth.forgotPassword}
+            </span>
           </div>
           <Controller
             name="password"
@@ -79,7 +102,7 @@ export function Login() {
                 id="login-password"
                 size="large"
                 placeholder={t.auth.passwordPlaceholder}
-                status={errors.password ? 'error' : undefined}
+                status={errors.password ? "error" : undefined}
               />
             )}
           />
@@ -101,7 +124,7 @@ export function Login() {
       </form>
 
       <p className="mt-8 text-center text-sm text-neutral-600">
-        {t.auth.noAccount}{' '}
+        {t.auth.noAccount}{" "}
         <Link
           to="/signup"
           className="font-medium text-brand underline underline-offset-4"
@@ -110,5 +133,5 @@ export function Login() {
         </Link>
       </p>
     </section>
-  )
+  );
 }

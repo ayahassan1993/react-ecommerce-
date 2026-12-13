@@ -20,3 +20,8 @@
     color: var(--color-brand-foreground);
   }
 }
+
+.ant-btn-primary:disabled {
+  opacity: 0.5;
+  color: #fff;
+}

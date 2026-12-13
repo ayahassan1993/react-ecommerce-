@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { Messages } from '@/i18n/en'
+import type { Messages } from '@/assets/i18n/en'
 
 type AuthMessages = Messages['auth']
 

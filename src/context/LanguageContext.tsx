@@ -12,7 +12,7 @@ import {
   type LanguageConfig,
   type Messages,
   type TextDirection,
-} from '../i18n'
+} from '../assets/i18n'
 
 type LanguageContextValue = {
   language: LanguageCode

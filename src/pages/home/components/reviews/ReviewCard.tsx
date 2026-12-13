@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Check, Star } from 'lucide-react'
-import type { Review } from '@/models/review.model'
+import type { HomeReview } from '@/models/review.model'
 import { useLanguage } from '@/context/LanguageContext'
 import { getLocalizedText } from '@/utils/localized'
 
 type ReviewCardProps = {
-  review: Review
+  review: HomeReview
 }
 
 export function ReviewCard({ review }: ReviewCardProps) {

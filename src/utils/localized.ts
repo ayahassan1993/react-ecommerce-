@@ -1,9 +1,15 @@
-import type { LanguageCode } from '@/i18n'
+import type { LanguageCode } from '@/assets/i18n'
 import type { LocalizedText } from '@/models/product.model'
 
+/**
+ * Shared localization helper (like an Angular pipe).
+ * Accepts LocalizedText, plain string, or empty values.
+ */
 export function getLocalizedText(
-  value: LocalizedText,
+  value: LocalizedText | string | null | undefined,
   language: LanguageCode,
 ): string {
-  return value[language] || value.en
+  if (value == null || value === '') return ''
+  if (typeof value === 'string') return value
+  return value[language] || value.en || ''
 }

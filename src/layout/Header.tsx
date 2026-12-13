@@ -1,69 +1,70 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Avatar, Dropdown } from 'antd'
-import type { MenuProps } from 'antd'
-import {
-  LogoutOutlined,
-  UserOutlined,
-} from '@ant-design/icons'
-import {
-  Heart,
-  Menu,
-  Search,
-  ShoppingBag,
-  X,
-} from 'lucide-react'
-import { getToken, getUser, logOut } from '@/services/auth'
-import type { AuthUser } from '@/models/user.model'
-import userAvatar from '@/assets/images/user.png'
-import { navLinks } from '../../constants/navLinks'
-import { useLanguage } from '../../context/LanguageContext'
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Avatar, Dropdown } from "antd";
+import type { MenuProps } from "antd";
+import { DashboardOutlined, LogoutOutlined, UserOutlined } from "@ant-design/icons";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { getRole, getToken, getUser, logOut } from "@/services/auth";
+import type { AuthUser } from "@/models/user.model";
+import userAvatar from "@/assets/images/user.png";
+import { navLinks } from "@/constants/navLinks";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Header() {
-  const { t } = useLanguage()
-  const navigate = useNavigate()
-  const location = useLocation()
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [user, setUser] = useState<AuthUser | null>(() => getUser())
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [user, setUser] = useState<AuthUser | null>(() => getUser());
 
-  const isLoggedIn = Boolean(getToken() && user)
-
-  const closeMobileMenu = () => setIsMobileMenuOpen(false)
+  const isLoggedIn = Boolean(getToken() && user);
+  const isAdmin = getRole() === "ADMIN";
+  const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
   useEffect(() => {
-    setUser(getUser())
-  }, [location.pathname])
+    setUser(getUser());
+  }, [location.pathname]);
 
   function handleLogout() {
-    logOut()
-    setUser(null)
-    closeMobileMenu()
-    navigate('/login')
+    logOut();
+    setUser(null);
+    closeMobileMenu();
+    navigate("/login");
   }
 
-  const userMenuItems: MenuProps['items'] = [
+  const userMenuItems: MenuProps["items"] = [
     ...(user?.name
       ? [
           {
-            key: 'user-name',
+            key: "user-name",
             label: user.name,
             disabled: true,
           },
         ]
       : []),
+    ...(isAdmin
+      ? [
+          {
+            key: "dashboard",
+            icon: <DashboardOutlined />,
+            label: <Link to="/admin">{t.admin.dashboard}</Link>,
+            onClick: closeMobileMenu,
+          },
+        ]
+      : []),
     {
-      key: 'profile',
+      key: "profile",
       icon: <UserOutlined />,
       label: <Link to="/profile">{t.header.profile}</Link>,
       onClick: closeMobileMenu,
     },
     {
-      key: 'logout',
+      key: "logout",
       icon: <LogoutOutlined />,
       label: t.header.logout,
       onClick: handleLogout,
     },
-  ]
+  ];
 
   return (
     <header className="sticky top-0 z-20 border-b border-neutral-200 bg-white">
@@ -80,7 +81,7 @@ export function Header() {
 
         <Link
           to="/"
-          className="text-xl font-bold lowercase tracking-tight"
+          className="text-xl font-bold  tracking-tight"
           onClick={closeMobileMenu}
         >
           {t.brand.name}
@@ -92,10 +93,10 @@ export function Header() {
               <li key={item.key}>
                 <NavLink
                   to={item.path}
-                  end={item.path === '/'}
+                  end={item.path === "/"}
                   className={({ isActive }) =>
                     `text-sm font-medium transition-colors hover:text-brand ${
-                      isActive ? 'text-brand' : 'text-neutral-600'
+                      isActive ? "text-brand" : "text-neutral-600"
                     }`
                   }
                 >
@@ -143,7 +144,7 @@ export function Header() {
             <Dropdown
               menu={{ items: userMenuItems }}
               placement="bottomRight"
-              trigger={['click']}
+              trigger={["click"]}
             >
               <Avatar
                 src={userAvatar}
@@ -155,11 +156,11 @@ export function Header() {
           ) : (
             <Link
               to="/login"
-              className="text-sm font-medium text-neutral-700 hover:text-brand"
+              className="text-sm font-medium text-neutral-700 hover:text-brand btn-link"
               onClick={closeMobileMenu}
             >
               {t.header.login}
-            </Link>
+              </Link>
           )}
         </div>
       </div>
@@ -174,21 +175,22 @@ export function Header() {
               <li key={item.key}>
                 <NavLink
                   to={item.path}
-                  end={item.path === '/'}
+                  end={item.path === "/"}
                   onClick={closeMobileMenu}
                   className={({ isActive }) =>
                     `block py-3 text-sm font-medium ${
-                      isActive ? 'text-brand' : 'text-neutral-600'
+                      isActive ? "text-brand" : "text-neutral-600"
                     }`
                   }
                 >
                   {t.header[item.key]}
                 </NavLink>
+              
               </li>
             ))}
           </ul>
         </nav>
       )}
     </header>
-  )
+  );
 }

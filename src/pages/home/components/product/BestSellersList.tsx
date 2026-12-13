@@ -16,7 +16,6 @@ function chunkProducts(products: Product[], size: number) {
 export function BestSellersList() {
   const { t } = useLanguage()
   const [products, setProducts] = useState<Product[]>([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -24,22 +23,17 @@ export function BestSellersList() {
 
     async function loadBestSellers() {
       try {
-        setLoading(true)
         setError(null)
         const data = await getBestSellers(controller.signal)
+        if (controller.signal.aborted) return
         setProducts(data)
       } catch {
         if (controller.signal.aborted) return
         setError(t.home.bestSellersError)
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false)
-        }
       }
     }
 
     void loadBestSellers()
-
     return () => controller.abort()
   }, [t.home.bestSellersError])
 
@@ -56,17 +50,13 @@ export function BestSellersList() {
         </p>
       </div>
 
-      {loading && (
-        <p className="text-center text-sm text-neutral-500">{t.home.loading}</p>
-      )}
-
       {error && <p className="text-center text-sm text-accent">{error}</p>}
 
-      {!loading && !error && products.length === 0 && (
+      {!error && products.length === 0 && (
         <p className="text-center text-sm text-neutral-500">{t.home.empty}</p>
       )}
 
-      {!loading && !error && products.length > 0 && (
+      {!error && products.length > 0 && (
         <Carousel arrows dots={false} className="best-sellers-carousel">
           {slides.map((group, index) => (
             <div key={index} className="px-2">

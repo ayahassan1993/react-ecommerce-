@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" important;
 
 /* Brand tokens — change colors here, use as Tailwind classes like bg-brand */
 @theme {

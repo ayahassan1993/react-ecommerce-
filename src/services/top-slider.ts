@@ -1,8 +1,7 @@
-import type { TopSlider } from "@/models/top-slider.model"
-import { api } from "./api"
+import type { TopSlider } from '@/models/top-slider.model'
+import { api } from './api'
 
-export async function getHeroSlides(){
-    const response = await api.get<TopSlider[]>('/topSlider')
-    console.log(response.data)
-    return response.data
+export async function getHeroSlides(signal?: AbortSignal): Promise<TopSlider[]> {
+  const response = await api.get<TopSlider[]>('/topSlider', { signal })
+  return response.data
 }

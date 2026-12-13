@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button, Input } from 'antd'
 import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useLanguage } from '@/context/LanguageContext'
-import { registerUser } from '@/services/auth'
+import { getUser, registerUser } from '@/services/auth'
 import { createSignUpSchema, type SignUpValues } from './authSchema'
 
 export function SignUp() {
@@ -19,6 +19,13 @@ export function SignUp() {
   } = useForm<SignUpValues>({
     resolver: zodResolver(createSignUpSchema(t.auth)),
   })
+
+  // Don't navigate during render — useEffect instead
+  useEffect(() => {
+    if (getUser()) {
+      navigate('/', { replace: true })
+    }
+  }, [navigate])
 
   const onSubmit = async (data: SignUpValues) => {
     setServerError(null)
@@ -39,7 +46,7 @@ export function SignUp() {
   return (
     <section className="mx-auto flex min-h-[70vh] w-full max-w-md flex-col justify-center px-4 py-16">
       <div className="text-center">
-        <Link to="/" className="text-2xl font-bold lowercase tracking-tight">
+        <Link to="/" className="text-2xl font-bold tracking-tight">
           {t.brand.name}
         </Link>
         <h1 className="mt-6 text-2xl font-semibold tracking-tight">

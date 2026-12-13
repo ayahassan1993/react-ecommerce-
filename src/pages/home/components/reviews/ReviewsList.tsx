@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react'
-import type { Review } from '@/models/review.model'
 import { getReviews } from '@/services/reviews'
 import { useLanguage } from '@/context/LanguageContext'
 import { ReviewCard } from './ReviewCard'
+import type { Review } from '@/models/review.model'
 
 export function ReviewsList() {
   const { t } = useLanguage()
   const [reviews, setReviews] = useState<Review[]>([])
-  const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -15,22 +14,17 @@ export function ReviewsList() {
 
     async function loadReviews() {
       try {
-        setLoading(true)
         setError(null)
         const data = await getReviews(controller.signal)
+        if (controller.signal.aborted) return
         setReviews(data)
       } catch {
         if (controller.signal.aborted) return
         setError(t.home.reviewsError)
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false)
-        }
       }
     }
 
     void loadReviews()
-
     return () => controller.abort()
   }, [t.home.reviewsError])
 
@@ -46,19 +40,17 @@ export function ReviewsList() {
           </p>
         </div>
 
-        {loading && (
-          <p className="text-center text-sm text-neutral-500">{t.home.reviewsLoading}</p>
-        )}
-
         {error && (
           <p className="text-center text-sm text-accent">{error}</p>
         )}
 
-        {!loading && !error && reviews.length === 0 && (
-          <p className="text-center text-sm text-neutral-500">{t.home.reviewsEmpty}</p>
+        {!error && reviews.length === 0 && (
+          <p className="text-center text-sm text-neutral-500">
+            {t.home.reviewsEmpty}
+          </p>
         )}
 
-        {!loading && !error && reviews.length > 0 && (
+        {!error && reviews.length > 0 && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {reviews.map((review) => (
               <ReviewCard key={review.id} review={review} />

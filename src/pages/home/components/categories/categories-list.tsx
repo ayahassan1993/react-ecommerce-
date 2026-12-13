@@ -1,40 +1,35 @@
-import { useLanguage } from "@/context/LanguageContext";
-import type { Category } from "@/models/product.model";
-import { getCategories } from "@/services/categories";
-import { getLocalizedText } from "@/utils/localized";
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useLanguage } from '@/context/LanguageContext'
+import type { Category } from '@/models/product.model'
+import { getCategories } from '@/services/categories'
+import { getLocalizedText } from '@/utils/localized'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export function CategoriesList() {
-  const [categories, setCategories] = useState<Category[]>([]);
-  const t = useLanguage().t;
-  const { language } = useLanguage();
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [categories, setCategories] = useState<Category[]>([])
+  const t = useLanguage().t
+  const { language } = useLanguage()
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const controller = new AbortController();
+    const controller = new AbortController()
+
     async function fetchCategories() {
-      setLoading(true);
       try {
-        const data = await getCategories();
-        setCategories(data);
-        setError(null);
-        setLoading(false);
-      } catch (error) {
-        if (controller.signal.aborted) return;
-        setError(t.home.categoriesError);
-        setCategories([]);
-        setLoading(false);
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false);
-        }
+        const data = await getCategories(controller.signal)
+        if (controller.signal.aborted) return
+        setCategories(data)
+        setError(null)
+      } catch {
+        if (controller.signal.aborted) return
+        setError(t.home.categoriesError)
+        setCategories([])
       }
     }
-    void fetchCategories();
-    return () => controller.abort();
-  }, [t.home.categoriesError]);
+
+    void fetchCategories()
+    return () => controller.abort()
+  }, [t.home.categoriesError])
 
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-12">
@@ -47,21 +42,14 @@ export function CategoriesList() {
         </p>
       </div>
       {error && <div className="text-red-500 text-sm">{error}</div>}
-      {loading ? (
-        <div className="text-neutral-600 text-sm">
-          {t.home.categoriesLoading}
-        </div>
-      ) : (
+      {!error && (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category, index) => (
+          {categories.slice(0, 6).map((category, index) => (
             <Link
               key={category.id}
               to={`/categories/${category.id}`}
               className={`group relative overflow-hidden rounded-lg bg-neutral-100 transition-transform duration-300 hover:scale-105 ${
-                index === categories.length - 1 ||
-                index === categories.length - 2
-                  ? "col-span-2"
-                  : "col-span-1"
+                index === 4 || index === 5 ? 'col-span-2' : 'col-span-1'
               }`}
             >
               <img
@@ -79,5 +67,5 @@ export function CategoriesList() {
         </div>
       )}
     </div>
-  );
+  )
 }
