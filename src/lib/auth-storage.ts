@@ -1,4 +1,4 @@
-import type { AuthSession } from '@/models/user.model'
+import type { AuthSession } from '@/features/auth/types/user.types'
 
 const STORAGE_KEY = 'elegance_auth_session'
 

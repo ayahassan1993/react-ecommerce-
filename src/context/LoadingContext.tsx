@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Spin } from 'antd'
-import { getPendingCount, subscribeLoading } from '@/services/httpLoading'
+import { getPendingCount, subscribeLoading } from '@/lib/httpLoading'
 
 type LoadingContextValue = {
   isLoading: boolean
